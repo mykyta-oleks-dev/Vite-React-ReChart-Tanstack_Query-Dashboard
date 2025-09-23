@@ -5,7 +5,7 @@ const Header = () => {
 		<header className={classes.header}>
 			<div className={classes.logo}>
 				<img src="logo.svg" alt="Logo" />
-				<span>lamadmin</span>
+				<span>Dashboard</span>
 			</div>
 			<div className={classes.icons}>
 				<img src="search.svg" alt="Search" />
