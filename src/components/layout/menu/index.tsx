@@ -1,4 +1,4 @@
-import classes from './styles.module.scss';
+import classes from './index.module.scss';
 
 const Menu = () => {
 	return (

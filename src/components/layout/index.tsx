@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router';
 import Header from './header';
 import Footer from './footer';
-import classes from './styles.module.scss';
+import classes from './index.module.scss';
 import Menu from './menu';
 
 const Layout = () => {
