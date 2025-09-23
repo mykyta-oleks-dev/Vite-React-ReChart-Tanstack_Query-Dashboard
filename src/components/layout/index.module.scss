@@ -1,16 +1,21 @@
 @import '../../styles/variables.scss';
 
 .root {
-	background-color: $main-bg;
-	color: $main-color;
+	background-color: $bg-main;
+	color: $color-main;
+	min-height: 100vh;
+
+	display: flex;
+	flex-direction: column;
 }
 
 .root main {
+	flex-grow: 1;
 	display: flex;
-}
 
-.root main > div {
-	padding: 5px 20px;
+	& > * {
+		padding: 5px 20px;
+	}
 }
 
 .content {

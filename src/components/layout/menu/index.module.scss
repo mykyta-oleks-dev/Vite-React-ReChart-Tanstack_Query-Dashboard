@@ -2,5 +2,9 @@
 
 .menuContainer {
 	width: 250px;
-	border-right: 2px solid $soft-bg;
+	border-right: 2px solid $bg-soft;
+
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
 }
