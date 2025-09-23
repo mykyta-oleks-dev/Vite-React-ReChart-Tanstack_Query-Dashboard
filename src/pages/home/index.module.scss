@@ -10,7 +10,7 @@
 	.box {
 		padding: 20px;
 		border-radius: 10px;
-		border: 1px solid $bg-soft;
+		border: 2px solid $bg-soft;
 
 		&:first-child, &:nth-child(4) {
 			grid-column: span 1;
