@@ -1,4 +1,4 @@
-@import '../../styles/variables.scss';
+@use '../../styles/variables.scss';
 
 .home {
 	display: grid;
@@ -10,9 +10,10 @@
 	.box {
 		padding: 20px;
 		border-radius: 10px;
-		border: 2px solid $bg-soft;
+		border: 2px solid variables.$bg-soft;
 
-		&:first-child, &:nth-child(4) {
+		&:first-child,
+		&:nth-child(4) {
 			grid-column: span 1;
 			grid-row: span 3;
 		}

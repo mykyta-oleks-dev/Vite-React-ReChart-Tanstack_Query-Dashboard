@@ -1,8 +1,8 @@
-@import '../../styles/variables.scss';
+@use '../../styles/variables.scss';
 
 .root {
-	background-color: $bg-main;
-	color: $color-main;
+	background-color: variables.$bg-main;
+	color: variables.$color-main;
 	min-height: 100vh;
 
 	display: flex;

@@ -1,8 +1,8 @@
-@import '../../../styles/variables.scss';
+@use '../../../styles/variables.scss';
 
 .menuContainer {
 	width: 250px;
-	border-right: 2px solid $bg-soft;
+	border-right: 2px solid variables.$bg-soft;
 
 	display: flex;
 	flex-direction: column;
