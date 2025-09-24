@@ -94,7 +94,7 @@ const UsersPage = () => {
 			{/* {isLoading && <p>Loading...</p>} */}
 			{data && (
 				<DataTable
-					slug="products"
+					slug="users"
 					handleDelete={onDelete}
 					columns={columns}
 					rows={data}
