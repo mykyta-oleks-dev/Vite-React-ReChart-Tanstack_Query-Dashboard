@@ -2,6 +2,8 @@ import type { GridColDef } from '@mui/x-data-grid';
 import DataTable from '../../components/dataTable';
 import classes from './index.module.scss';
 import userRows from '../../lib/data/userRows';
+import { useState } from 'react';
+import AddModal from '../../components/modals/add';
 
 const columns: GridColDef<(typeof userRows)[number]>[] = [
 	{ field: 'id', headerName: 'ID', width: 90 },
@@ -52,6 +54,8 @@ const columns: GridColDef<(typeof userRows)[number]>[] = [
 ];
 
 const UsersPage = () => {
+	const [open, setOpen] = useState(false);
+
 	const onDelete = (id: number) => {
 		console.log(id);
 	};
@@ -60,14 +64,23 @@ const UsersPage = () => {
 		<div className={classes.users}>
 			<div className={classes.info}>
 				<h1>Users</h1>
-				<button type="button">Add New User</button>
+				<button type="button" onClick={() => setOpen(true)}>
+					Add New User
+				</button>
 			</div>
 			<DataTable
-				slug="/users"
+				slug="users"
 				handleDelete={onDelete}
 				columns={columns}
 				rows={userRows}
 			/>
+			{open && (
+				<AddModal
+					handleClose={() => setOpen(false)}
+					slug="users"
+					columns={columns}
+				/>
+			)}
 		</div>
 	);
 };

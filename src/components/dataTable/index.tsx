@@ -17,7 +17,7 @@ const DataTable = ({ columns = [], rows = [], slug, handleDelete }: Props) => {
 		width: 200,
 		renderCell: ({ row: { id } }: { row: { id: number } }) => (
 			<div className={classes.actions}>
-				<Link to={`${slug}/${id}`} className={classes.view}>
+				<Link to={`/${slug}/${id}`} className={classes.view}>
 					<img src="view.svg" alt="View data" />
 				</Link>
 				<span
@@ -43,6 +43,7 @@ const DataTable = ({ columns = [], rows = [], slug, handleDelete }: Props) => {
 						},
 					},
 				}}
+				sx={{ overflowX: 'scroll' }}
 				showToolbar
 				pageSizeOptions={[5, 10]}
 				checkboxSelection
