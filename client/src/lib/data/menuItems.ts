@@ -6,7 +6,7 @@ const menuItems: {
 		title: 'Menu',
 		items: [
 			{ url: '/', title: 'Home', icon: 'home.svg' },
-			{ url: '/profile', title: 'Profile', icon: 'profile.svg' },
+			{ url: '/', title: 'Profile', icon: 'profile.svg' },
 		],
 	},
 	{
@@ -24,12 +24,12 @@ const menuItems: {
 			},
 			{
 				title: 'Orders',
-				url: '/orders',
+				url: '/',
 				icon: 'order.svg',
 			},
 			{
 				title: 'Posts',
-				url: '/posts',
+				url: '/',
 				icon: 'post2.svg',
 			},
 		],
