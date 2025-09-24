@@ -1,5 +1,12 @@
-import TopDeals from '../../components/charts/topDeals';
+import ChartBox from '../../components/charts/chartBox';
+import TopDeals from '../../components/topDeals';
 import classes from './index.module.scss';
+import {
+	chartBoxUser,
+	chartBoxProduct,
+	chartBoxRevenue,
+	chartBoxConversion,
+} from '../../lib/data/chartsData';
 
 const HomePage = () => {
 	return (
@@ -7,11 +14,19 @@ const HomePage = () => {
 			<div className={classes.box}>
 				<TopDeals />
 			</div>
-			<div className={classes.box}>Box 2</div>
-			<div className={classes.box}>Box 3</div>
+			<div className={classes.box}>
+				<ChartBox {...chartBoxUser} />
+			</div>
+			<div className={classes.box}>
+				<ChartBox {...chartBoxProduct} />
+			</div>
 			<div className={classes.box}>Box 4</div>
-			<div className={classes.box}>Box 5</div>
-			<div className={classes.box}>Box 6</div>
+			<div className={classes.box}>
+				<ChartBox {...chartBoxRevenue} />
+			</div>
+			<div className={classes.box}>
+				<ChartBox {...chartBoxConversion} />
+			</div>
 			<div className={classes.box}>Box 7</div>
 			<div className={classes.box}>Box 8</div>
 			<div className={classes.box}>Box 9</div>

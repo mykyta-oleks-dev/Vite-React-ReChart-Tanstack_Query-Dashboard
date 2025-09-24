@@ -1,5 +1,5 @@
 import classes from './index.module.scss';
-import topDealUsers from '../../../lib/data/topDeals';
+import topDealUsers from '../../lib/data/topDeals';
 
 const TopDeals = () => {
 	return (
