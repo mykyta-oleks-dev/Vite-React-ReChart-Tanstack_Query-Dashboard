@@ -4,6 +4,7 @@ import AddModal from '../../components/modals/add';
 import classes from './index.module.scss';
 import productRows from '../../lib/data/productRows';
 import type { GridColDef } from '@mui/x-data-grid';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 const columns: GridColDef<(typeof productRows)[number]>[] = [
 	{ field: 'id', headerName: 'ID', width: 90 },
@@ -56,7 +57,30 @@ const columns: GridColDef<(typeof productRows)[number]>[] = [
 const ProductsPage = () => {
 	const [open, setOpen] = useState(false);
 
+	const { data, isLoading } = useQuery<void, Error, typeof productRows>({
+		queryKey: ['products'],
+		queryFn: () =>
+			fetch('http://localhost:8800/api/products').then((res) =>
+				res.json()
+			),
+	});
+
+	const queryClient = useQueryClient();
+
+	const { mutate } = useMutation({
+		mutationFn: (id: number) =>
+			fetch('http://localhost:8800/api/products/' + id, {
+				method: 'DELETE',
+			}),
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ['products'],
+			});
+		},
+	});
+
 	const onDelete = (id: number) => {
+		mutate(id);
 		console.log(id);
 	};
 
@@ -68,12 +92,15 @@ const ProductsPage = () => {
 					Add New Product
 				</button>
 			</div>
-			<DataTable
-				slug="products"
-				handleDelete={onDelete}
-				columns={columns}
-				rows={productRows}
-			/>
+			{isLoading && <p>Loading...</p>}
+			{data && (
+				<DataTable
+					slug="products"
+					handleDelete={onDelete}
+					columns={columns}
+					rows={data}
+				/>
+			)}
 			{open && (
 				<AddModal
 					handleClose={() => setOpen(false)}
