@@ -6,7 +6,10 @@ import {
 	chartBoxProduct,
 	chartBoxRevenue,
 	chartBoxConversion,
+	barChartBoxRevenue,
+	barChartBoxVisit,
 } from '../../lib/data/chartsData';
+import BarChartBox from '../../components/charts/barChartBox';
 
 const HomePage = () => {
 	return (
@@ -28,8 +31,12 @@ const HomePage = () => {
 				<ChartBox {...chartBoxConversion} />
 			</div>
 			<div className={classes.box}>Box 7</div>
-			<div className={classes.box}>Box 8</div>
-			<div className={classes.box}>Box 9</div>
+			<div className={classes.box}>
+				<BarChartBox {...barChartBoxRevenue} />
+			</div>
+			<div className={classes.box}>
+				<BarChartBox {...barChartBoxVisit} />
+			</div>
 		</div>
 	);
 };
