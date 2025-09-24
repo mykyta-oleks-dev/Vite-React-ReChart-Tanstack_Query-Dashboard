@@ -141,3 +141,14 @@ export const barChartBoxVisit = {
 		},
 	],
 };
+
+export const doughnutChartBoxLeads = {
+	title: 'Leads by Source',
+	dataKey: 'value',
+	chartData: [
+		{ name: 'Mobile', value: 400, color: '#0088fe' },
+		{ name: 'Desktop', value: 300, color: '#00c49f' },
+		{ name: 'Laptop', value: 300, color: '#ffbb28' },
+		{ name: 'Tablet', value: 200, color: '#ff8042' },
+	],
+};
