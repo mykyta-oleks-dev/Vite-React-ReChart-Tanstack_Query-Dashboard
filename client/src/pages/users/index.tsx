@@ -4,7 +4,7 @@ import classes from './index.module.scss';
 import userRows from '../../lib/data/userRows';
 import { useState } from 'react';
 import AddModal from '../../components/modals/add';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+// import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 const columns: GridColDef<(typeof userRows)[number]>[] = [
 	{ field: 'id', headerName: 'ID', width: 90 },
@@ -56,30 +56,31 @@ const columns: GridColDef<(typeof userRows)[number]>[] = [
 
 const UsersPage = () => {
 	const [open, setOpen] = useState(false);
+	const data = userRows;
 
-	const { data, isLoading } = useQuery<void, Error, typeof userRows>({
-		queryKey: ['users'],
-		queryFn: () =>
-			fetch('http://localhost:8800/api/users').then((res) => res.json()),
-	});
+	// const { data, isLoading } = useQuery<void, Error, typeof userRows>({
+	// 	queryKey: ['users'],
+	// 	queryFn: () =>
+	// 		fetch('http://localhost:8800/api/users').then((res) => res.json()),
+	// });
 
-	const queryClient = useQueryClient();
+	// const queryClient = useQueryClient();
 
-	const { mutate } = useMutation({
-		mutationFn: (id: number) =>
-			fetch('http://localhost:8800/api/users/' + id, {
-				method: 'DELETE',
-			}),
-		onSuccess: () => {
-			queryClient.invalidateQueries({
-				queryKey: ['users'],
-			});
-		},
-	});
+	// const { mutate } = useMutation({
+	// 	mutationFn: (id: number) =>
+	// 		fetch('http://localhost:8800/api/users/' + id, {
+	// 			method: 'DELETE',
+	// 		}),
+	// 	onSuccess: () => {
+	// 		queryClient.invalidateQueries({
+	// 			queryKey: ['users'],
+	// 		});
+	// 	},
+	// });
 
 	const onDelete = (id: number) => {
 		console.log(id);
-		mutate(id);
+		// mutate(id);
 	};
 
 	return (
@@ -90,7 +91,7 @@ const UsersPage = () => {
 					Add New User
 				</button>
 			</div>
-			{isLoading && <p>Loading...</p>}
+			{/* {isLoading && <p>Loading...</p>} */}
 			{data && (
 				<DataTable
 					slug="products"

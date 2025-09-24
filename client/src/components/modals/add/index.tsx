@@ -1,6 +1,6 @@
 import type { GridColDef } from '@mui/x-data-grid';
 import classes from './index.module.scss';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+// import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type Props = {
 	slug: string;
@@ -9,38 +9,38 @@ type Props = {
 };
 
 const AddModal = ({ handleClose, slug, columns }: Props) => {
-	const queryClient = useQueryClient();
+	// const queryClient = useQueryClient();
 
-	const { mutate } = useMutation({
-		mutationFn: () =>
-			fetch(`http://localhost:8800/api/${slug}`, {
-				method: 'POST',
-				headers: {
-					Accept: 'application/json',
-					'Content-Type': 'application/json',
-				},
-				body: JSON.stringify({
-					id: 111,
-					img: '',
-					lastName: 'Hello',
-					firstName: 'Test',
-					email: 'testme@gmail.com',
-					phone: '123 456 789',
-					createdAt: '01.02.2023',
-					verified: true,
-				}),
-			}),
-		onSuccess: () => {
-			queryClient.invalidateQueries({
-				queryKey: [slug],
-			});
-			handleClose();
-		},
-	});
+	// const { mutate } = useMutation({
+	// 	mutationFn: () =>
+	// 		fetch(`http://localhost:8800/api/${slug}`, {
+	// 			method: 'POST',
+	// 			headers: {
+	// 				Accept: 'application/json',
+	// 				'Content-Type': 'application/json',
+	// 			},
+	// 			body: JSON.stringify({
+	// 				id: 111,
+	// 				img: '',
+	// 				lastName: 'Hello',
+	// 				firstName: 'Test',
+	// 				email: 'testme@gmail.com',
+	// 				phone: '123 456 789',
+	// 				createdAt: '01.02.2023',
+	// 				verified: true,
+	// 			}),
+	// 		}),
+	// 	onSuccess: () => {
+	// 		queryClient.invalidateQueries({
+	// 			queryKey: [slug],
+	// 		});
+	// 		handleClose();
+	// 	},
+	// });
 
 	const formAction = (fd: FormData) => {
 		console.log(fd);
-		mutate();
+		// mutate();
 	};
 
 	return (
