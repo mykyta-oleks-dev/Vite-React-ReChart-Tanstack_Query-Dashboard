@@ -9,9 +9,11 @@ import {
 	barChartBoxRevenue,
 	barChartBoxVisit,
 	doughnutChartBoxLeads,
+	bigChartBoxData,
 } from '../../lib/data/chartsData';
 import BarChartBox from '../../components/charts/barChartBox';
 import DoughnutChartBox from '../../components/charts/doughnutChartBox';
+import BigChartBox from '../../components/charts/bigChartBox';
 
 const HomePage = () => {
 	return (
@@ -19,25 +21,35 @@ const HomePage = () => {
 			<div className={classes.box}>
 				<TopDeals />
 			</div>
+
 			<div className={classes.box}>
 				<ChartBox {...chartBoxUser} />
 			</div>
+
 			<div className={classes.box}>
 				<ChartBox {...chartBoxProduct} />
 			</div>
+
 			<div className={classes.box}>
 				<DoughnutChartBox {...doughnutChartBoxLeads} />
 			</div>
+
 			<div className={classes.box}>
 				<ChartBox {...chartBoxRevenue} />
 			</div>
+
 			<div className={classes.box}>
 				<ChartBox {...chartBoxConversion} />
 			</div>
-			<div className={classes.box}>Box 7</div>
+
+			<div className={classes.box}>
+				<BigChartBox {...bigChartBoxData} />
+			</div>
+
 			<div className={classes.box}>
 				<BarChartBox {...barChartBoxRevenue} />
 			</div>
+
 			<div className={classes.box}>
 				<BarChartBox {...barChartBoxVisit} />
 			</div>
