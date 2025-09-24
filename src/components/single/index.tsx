@@ -10,81 +10,44 @@ import {
 } from 'recharts';
 import classes from './index.module.scss';
 
-const data = [
-	{
-		name: 'Page A',
-		uv: 4000,
-		pv: 2400,
-		amt: 2400,
-	},
-	{
-		name: 'Page B',
-		uv: 3000,
-		pv: 1398,
-		amt: 2210,
-	},
-	{
-		name: 'Page C',
-		uv: 2000,
-		pv: 9800,
-		amt: 2290,
-	},
-	{
-		name: 'Page D',
-		uv: 2780,
-		pv: 3908,
-		amt: 2000,
-	},
-	{
-		name: 'Page E',
-		uv: 1890,
-		pv: 4800,
-		amt: 2181,
-	},
-	{
-		name: 'Page F',
-		uv: 2390,
-		pv: 3800,
-		amt: 2500,
-	},
-	{
-		name: 'Page G',
-		uv: 3490,
-		pv: 4300,
-		amt: 2100,
-	},
-];
+type Props = {
+	id: number;
+	img?: string;
+	title: string;
+	info?: object;
+	chart: {
+		dataKeys: { name: string; color: string }[];
+		data: object[];
+	};
+	activities?: { time: string; text: string }[];
+};
 
-const Single = () => {
+const Single = ({ img, title, info, chart, activities }: Props) => {
 	return (
 		<div className={classes.single}>
 			<div className={classes.view}>
 				<div className={classes.info}>
 					<div className={classes.top}>
-						<img src="https://placehold.co/400" alt="" />
-						<h2>John Doe</h2>
+						{img && <img src={img} alt={title} />}
+						<h2>{title}</h2>
 						<button type="button">Delete</button>
 					</div>
-					<div className={classes.details}>
-						<div className={classes.item}>
-							<span className={classes.title}>Title</span>
-							<span className={classes.value}>Value</span>
+					{info && (
+						<div className={classes.details}>
+							{Object.entries(info).map(([key, value]) => (
+								<div key={key} className={classes.item}>
+									<span className={classes.title}>{key}</span>
+									<span>{value}</span>
+								</div>
+							))}
 						</div>
-						<div className={classes.item}>
-							<span className={classes.title}>Title</span>
-							<span className={classes.value}>Value</span>
-						</div>
-						<div className={classes.item}>
-							<span className={classes.title}>Title</span>
-							<span className={classes.value}>Value</span>
-						</div>
-					</div>
+					)}
 				</div>
 				<hr />
 				<div className={classes.chart}>
 					<ResponsiveContainer width="99%" height="100%">
 						<LineChart
-							data={data}
+							data={chart.data}
 							margin={{
 								top: 5,
 								right: 30,
@@ -97,17 +60,15 @@ const Single = () => {
 							<YAxis />
 							<Tooltip />
 							<Legend />
-							<Line
-								type="monotone"
-								dataKey="pv"
-								stroke="#8884d8"
-								activeDot={{ r: 8 }}
-							/>
-							<Line
-								type="monotone"
-								dataKey="uv"
-								stroke="#82ca9d"
-							/>
+							{chart.dataKeys.map((dk) => (
+								<Line
+									key={dk.name}
+									type="monotone"
+									dataKey={dk.name}
+									stroke={dk.color}
+									activeDot={{ r: 8 }}
+								/>
+							))}
 						</LineChart>
 					</ResponsiveContainer>
 				</div>
@@ -115,24 +76,15 @@ const Single = () => {
 			<div className={classes.activities}>
 				<h3>Latest Activities</h3>
 				<ul>
-					<li>
-						<div>
-							<p>John Doe did something</p>
-							<time dateTime="2025-10-10">3 days ago</time>
-						</div>
-					</li>
-					<li>
-						<div>
-							<p>John Doe did something</p>
-							<time dateTime="2025-10-10">3 days ago</time>
-						</div>
-					</li>
-					<li>
-						<div>
-							<p>John Doe did something</p>
-							<time dateTime="2025-10-10">3 days ago</time>
-						</div>
-					</li>
+					{activities?.map((a) => (
+						<li key={a.time}>
+							<div>
+								<p>{a.text}</p>
+								<time dateTime={a.time}>{a.time}</time>
+							</div>
+						</li>
+					))}
+					{!activities?.length && <p>No activity is detected</p>}
 				</ul>
 			</div>
 		</div>
