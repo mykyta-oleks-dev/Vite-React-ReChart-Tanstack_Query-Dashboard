@@ -12,7 +12,7 @@ const Menu = () => {
 						{mi.items.map((i) => (
 							<li key={`link-${i.title}`}>
 								<Link to={i.url}>
-									<img src={i.icon} alt={i.title} />
+									<img src={'/'+i.icon} alt={i.title} />
 									<span>{i.title}</span>
 								</Link>
 							</li>

@@ -18,13 +18,13 @@ const DataTable = ({ columns = [], rows = [], slug, handleDelete }: Props) => {
 		renderCell: ({ row: { id } }: { row: { id: number } }) => (
 			<div className={classes.actions}>
 				<Link to={`/${slug}/${id}`} className={classes.view}>
-					<img src="view.svg" alt="View data" />
+					<img src="/view.svg" alt="View data" />
 				</Link>
 				<span
 					className={classes.delete}
 					onClick={() => handleDelete(id)}
 				>
-					<img src="delete.svg" alt="Delete row" />
+					<img src="/delete.svg" alt="Delete row" />
 				</span>
 			</div>
 		),
