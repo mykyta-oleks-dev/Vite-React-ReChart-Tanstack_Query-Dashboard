@@ -1,3 +1,5 @@
+@use '../../../styles/responsive.scss';
+
 .header {
 	width: 100%;
 	padding: 20px;
@@ -15,6 +17,12 @@
 	.icons {
 		display: flex;
 		gap: 20px;
+
+		& > img {
+			@include responsive.sm {
+				display: none;
+			}
+		}
 
 		.notifications {
 			display: flex;
